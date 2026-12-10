@@ -35,8 +35,13 @@ runs:
   # Keep every script line flush-left with no "\" continuations: the ARC
   # Kubernetes container hook collapses a newline followed by whitespace into a
   # single space, which turns indented blocks into syntax errors.
+  #
+  # Set entrypoint explicitly: from container hooks 0.9.0 (runner 2.339.0) the
+  # ARC Kubernetes hook rejects docker actions without one ("Container actions
+  # must specify an entrypoint"). The image has no ENTRYPOINT of its own, so
+  # this runs the same command as before.
+  entrypoint: /bin/bash
   args:
-    - /bin/bash
     - -c
     - |
       set -euo pipefail
